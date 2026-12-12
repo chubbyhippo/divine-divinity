@@ -9,9 +9,9 @@
    powershell -NoProfile -ExecutionPolicy Bypass -File .\Setup-DivineDivinity.ps1
    ```
 
-3. Approve the administrator prompt. The script downloads dgVoodoo2 2.87.6, installs the 32-bit files, sets compatibility and game options, and creates `DD.cmd`.
+3. Approve the administrator prompt. The script downloads dgVoodoo2 2.87.6, installs the 32-bit files, enables Force vSync, sets compatibility and game options, and creates `DD.cmd`.
 
-The script backs up replaced files and prior compatibility values under `.setup-backup`. It only changes the compatibility entry for this folder's `div.exe`, preserves dgVoodoo defaults, and leaves optional scaling unchanged. `configtool.exe` may launch the game once when it applies its settings; close it and use `DD.cmd` for subsequent launches. If the script cannot identify the configuration controls, it stops with an error instead of claiming setup succeeded.
+The script backs up replaced files and prior compatibility values under `.setup-backup`. It only changes the compatibility entry for this folder's `div.exe`, enables Force vSync and otherwise preserves dgVoodoo settings, and leaves optional scaling unchanged. `configtool.exe` may launch the game once when it applies its settings; close it and use `DD.cmd` for subsequent launches. If the script cannot identify the configuration controls, it stops with an error instead of claiming setup succeeded.
 
 To optionally sharpen visuals after setup, open `dgVoodooCpl.exe` → **DirectX** and set **Resolution** to `2x`, `3x`, or `4x`. Use `2x` for a 1080p monitor; avoid choosing a specific monitor resolution.
 
@@ -30,7 +30,7 @@ To optionally sharpen visuals after setup, open `dgVoodooCpl.exe` → **DirectX*
 
 - [Download dgVoodoo2 2.87.6](https://github.com/dege-diosg/dgVoodoo2/releases/download/2.87.6/dgVoodoo2_87_6.zip).
 - Extract `dgVoodoo.conf` and `dgVoodooCpl.exe` from the archive, along with all files in `MS\x86`, into the game folder.
-- Run `dgVoodooCpl.exe` and open the **DirectX** tab. Leave the defaults unchanged, especially **Fast video memory access** (keep it unchecked). Unchecking **dgVoodoo Watermark** is optional.
+- Run `dgVoodooCpl.exe` and open **DirectX** → **Miscellaneous**. Check **Force vSync**. Leave the other defaults unchanged, especially **Fast video memory access** (keep it unchecked). Unchecking **dgVoodoo Watermark** is optional.
 
 ## 3. Configure the game
 

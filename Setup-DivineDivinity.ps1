@@ -157,6 +157,75 @@ function Assert-ConfigDivSettings {
     }
 }
 
+function Set-DgVoodooVSync {
+    param([string]$Path)
+
+    if (-not (Test-Path -LiteralPath $Path -PathType Leaf)) {
+        throw "The dgVoodoo configuration file '$Path' does not exist."
+    }
+
+    $text = [System.IO.File]::ReadAllText($Path)
+    if ($text.Contains([char]0)) {
+        throw "'$Path' is not a readable text configuration file."
+    }
+
+    $lines = [regex]::Split($text, "\r\n|\n|\r")
+    $directXSections = @()
+    for ($index = 0; $index -lt $lines.Count; $index++) {
+        if ($lines[$index] -match '^\s*\[\s*DirectX\s*\]\s*(?:[;#].*)?$') {
+            $directXSections += $index
+        }
+    }
+    if ($directXSections.Count -ne 1) {
+        throw "'$Path' must contain exactly one [DirectX] section; refusing to guess which setting to change."
+    }
+
+    $directXStart = $directXSections[0]
+    $directXEnd = $lines.Count
+    for ($index = $directXStart + 1; $index -lt $lines.Count; $index++) {
+        if ($lines[$index] -match '^\s*\[[^\]]+\]') {
+            $directXEnd = $index
+            break
+        }
+    }
+
+    $settingIndices = @()
+    for ($index = $directXStart + 1; $index -lt $directXEnd; $index++) {
+        if ($lines[$index] -match '^\s*ForceVerticalSync\b') {
+            $settingIndices += $index
+        }
+    }
+    if ($settingIndices.Count -ne 1) {
+        throw "'$Path' must contain exactly one ForceVerticalSync setting in [DirectX]; refusing to guess which value to change."
+    }
+
+    $settingIndex = $settingIndices[0]
+    $settingMatch = [regex]::Match($lines[$settingIndex], '^(\s*ForceVerticalSync\s*=\s*)(true|false)(\s*(?:[;#].*)?)$', [System.Text.RegularExpressions.RegexOptions]::IgnoreCase)
+    if (-not $settingMatch.Success) {
+        throw "The ForceVerticalSync setting in [DirectX] is not a supported Boolean value in '$Path'."
+    }
+    if ($settingMatch.Groups[2].Value -ieq 'true') {
+        return
+    }
+
+    $settingOffset = 0
+    for ($index = 0; $index -lt $settingIndex; $index++) {
+        $settingOffset += $lines[$index].Length
+        if ($settingOffset -lt $text.Length) {
+            if ($text.Substring($settingOffset).StartsWith("`r`n")) {
+                $settingOffset += 2
+            }
+            elseif ($text.Substring($settingOffset).StartsWith("`r") -or $text.Substring($settingOffset).StartsWith("`n")) {
+                $settingOffset++
+            }
+        }
+    }
+    $valueOffset = $settingOffset + $settingMatch.Groups[1].Length
+    $updatedText = $text.Substring(0, $valueOffset) + 'true' + $text.Substring($valueOffset + $settingMatch.Groups[2].Length)
+    $encoding = New-Object System.Text.UTF8Encoding($false)
+    [System.IO.File]::WriteAllText($Path, $updatedText, $encoding)
+}
+
 function Expand-DgVoodooArchive {
     param(
         [string]$ArchivePath,
@@ -205,6 +274,7 @@ function Expand-DgVoodooArchive {
                 $inputStream.Dispose()
             }
         }
+        Set-DgVoodooVSync -Path (Join-Path $Destination 'dgVoodoo.conf')
     }
     catch {
         throw "Could not validate or extract the dgVoodoo archive: $($_.Exception.Message)"
@@ -423,7 +493,7 @@ function Invoke-Setup {
         Invoke-ConfigToolSetup -Path $resolvedPath
         Write-Host 'Setup completed. If configtool.exe launched the game, close it and use DD.cmd for future launches.'
         Write-Host "Backups of replaced files and compatibility values are in '$backupDirectory'."
-        Write-Host 'dgVoodoo defaults were preserved. To change optional scaling, use dgVoodooCpl.exe > DirectX > Resolution.'
+        Write-Host 'Force vSync is enabled in dgVoodooCpl.exe > DirectX > Miscellaneous. To change optional scaling, use DirectX > Resolution.'
     }
     finally {
         if (Test-Path -LiteralPath $temporaryDirectory) {
