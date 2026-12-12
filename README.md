@@ -55,3 +55,4 @@ To optionally sharpen visuals after setup, open `dgVoodooCpl.exe` → **DirectX*
 ## Reference
 
 - [GOG forum guide](https://www.gog.com/forum/divinity_series/divine_divinity_smooth_fps_using_dgvoodoo_2_guide/page1)
+- [dgVoodoo2 GitHub repository](https://github.com/dege-diosg/dgVoodoo2)
