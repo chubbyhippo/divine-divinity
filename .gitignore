@@ -1,0 +1,19 @@
+# Editor settings
+.idea/
+.vscode/
+
+# Windows files
+Thumbs.db
+Desktop.ini
+
+# Setup backups and generated launcher
+.setup-backup/
+/DD.cmd
+
+# Downloaded dgVoodoo files
+/dgVoodoo.conf
+/dgVoodooCpl.exe
+/ddraw.dll
+/d3dimm.dll
+/D3D8.dll
+/D3D9.dll
