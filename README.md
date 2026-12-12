@@ -3,5 +3,9 @@
 Reset DPI settings: Click the Change high DPI settings button, ensure every box inside is unchecked, and click OK to save.
 2. https://github.com/dege-diosg/dgVoodoo2/releases/tag/2.87.6 Open the archive with a tool like 7-Zip and drag dgVoodoo.conf and dgVoodooCpl.exe into your game's main folder. Next, go into the MS\x86 subfolder and extract all of those files into the exact same game directory. Once the files are moved, run dgVoodooCpl.exe and switch to the DirectX tab. Uncheck dgVoodoo Watermark if you want to hide it, and leave all other options as they are—especially making sure Fast video memory access stays unchecked.
 3. Launch configtool.exe from your game folder and select Direct 3D. Set the resolution to 1280 x 720 so the text stays easy to read and the interface remains usable. Leave AlphaBit disabled (it tends to turn itself off automatically whenever the tool opens anyway), and make sure the Smoothness option is checked.
+4. To improve game stability, configure it to run on a single CPU thread. Open your game folder in File Explorer, right-click an empty space, and select New > Text Document. Name the file DD.cmd (making sure to change the file extension to .cmd), open it, and paste the following command inside:
+start /affinity 2 div.exe
+Save and close the file. From now on, always launch the game using DD.cmd—you can either create a new desktop shortcut for it or update your existing one to point to this file.
+If you want sharper visuals (especially on high-resolution screens like 4K), open dgVoodooCpl.exe, go to the DirectX tab, and set the Resolution dropdown to 2x, 3x, or 4x depending on your hardware (for a 1080p monitor, 2x is plenty). Avoid selecting 1080p or any specific monitor resolution directly from that list, as it will result in worse image quality.
 ## references
 https://www.gog.com/forum/divinity_series/divine_divinity_smooth_fps_using_dgvoodoo_2_guide/page1
