@@ -1,11 +1,40 @@
-# divine-divinity
-1. Adjust compatibility Open the Registry Editor: Type regedit into the Windows search bar and press Enter (or press Win + R, type regedit, and hit Enter on older Windows versions). Locate the compatibility folder: Navigate to HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers. Clear the old settings: Find and delete both entries associated with Divine Divinity. Open file properties: Go to your game installation folder, right-click on div.exe, and select Properties. Adjust compatibility options: Switch to the Compatibility tab and configure the checkboxes as Uncheck "Run this program in compatibility mode for", Check "Disable full-screen optimizations", and Keep checked "Run this program as an administrator"  
-Reset DPI settings: Click the Change high DPI settings button, ensure every box inside is unchecked, and click OK to save.
-2. https://github.com/dege-diosg/dgVoodoo2/releases/download/2.87.6/dgVoodoo2_87_6.zip Open the archive with a tool like 7-Zip and drag dgVoodoo.conf and dgVoodooCpl.exe into your game's main folder. Next, go into the MS\x86 subfolder and extract all of those files into the exact same game directory. Once the files are moved, run dgVoodooCpl.exe and switch to the DirectX tab. Uncheck dgVoodoo Watermark if you want to hide it, and leave all other options as they are—especially making sure Fast video memory access stays unchecked.
-3. Launch configtool.exe from your game folder and select Direct 3D. Set the resolution to 1280 x 720 so the text stays easy to read and the interface remains usable. Leave AlphaBit disabled (it tends to turn itself off automatically whenever the tool opens anyway), and make sure the Smoothness option is checked.
-4. To improve game stability, configure it to run on a single CPU thread. Open your game folder in File Explorer, right-click an empty space, and select New > Text Document. Name the file DD.cmd (making sure to change the file extension to .cmd), open it, and paste the following command inside:
-start /affinity 2 div.exe
-Save and close the file. From now on, always launch the game using DD.cmd—you can either create a new desktop shortcut for it or update your existing one to point to this file.
-If you want sharper visuals (especially on high-resolution screens like 4K), open dgVoodooCpl.exe, go to the DirectX tab, and set the Resolution dropdown to 2x, 3x, or 4x depending on your hardware (for a 1080p monitor, 2x is plenty). Avoid selecting 1080p or any specific monitor resolution directly from that list, as it will result in worse image quality.
-## references
-https://www.gog.com/forum/divinity_series/divine_divinity_smooth_fps_using_dgvoodoo_2_guide/page1
+# Divine Divinity setup
+
+## 1. Set compatibility and DPI options
+
+- In Registry Editor, open `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows NT\CurrentVersion\AppCompatFlags\Layers` and delete both entries for Divine Divinity.
+- In the game folder, right-click `div.exe` → **Properties** → **Compatibility**:
+  - Uncheck **Run this program in compatibility mode for**.
+  - Check **Disable full-screen optimizations**.
+  - Keep **Run this program as an administrator** checked.
+- Select **Change high DPI settings**, clear every checkbox, and click **OK**.
+
+## 2. Install dgVoodoo2
+
+- [Download dgVoodoo2 2.87.6](https://github.com/dege-diosg/dgVoodoo2/releases/download/2.87.6/dgVoodoo2_87_6.zip).
+- Extract `dgVoodoo.conf` and `dgVoodooCpl.exe` from the archive, along with all files in `MS\x86`, into the game folder.
+- Run `dgVoodooCpl.exe` and open the **DirectX** tab. Leave the defaults unchanged, especially **Fast video memory access** (keep it unchecked). Unchecking **dgVoodoo Watermark** is optional.
+
+## 3. Configure the game
+
+- Run `configtool.exe`, select **Direct 3D**, and set the resolution to `1280 x 720`.
+- Enable **Smoothness** and leave **AlphaBit** disabled.
+
+## 4. Launch on one CPU thread
+
+- In the game folder, create a text file named `DD.cmd` (make sure its extension is `.cmd`). Add:
+
+  ```cmd
+  start /affinity 2 div.exe
+  ```
+
+- Save the file and always launch the game with `DD.cmd`. Create a desktop shortcut to it or update your existing shortcut.
+
+## Optional: Sharpen the visuals
+
+- In `dgVoodooCpl.exe` → **DirectX**, set **Resolution** to `2x`, `3x`, or `4x` based on your hardware. Use `2x` for a 1080p monitor.
+- Avoid choosing `1080p` or another specific monitor resolution; these options reduce image quality.
+
+## Reference
+
+- [GOG forum guide](https://www.gog.com/forum/divinity_series/divine_divinity_smooth_fps_using_dgvoodoo_2_guide/page1)
